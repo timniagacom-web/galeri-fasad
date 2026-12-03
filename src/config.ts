@@ -1,7 +1,7 @@
 // ===== KONFIGURASI UTAMA — ubah di sini saja =====
 
 /** Nomor WhatsApp tujuan (format wa.me, tanpa tanda +). Kosongkan ("") untuk menonaktifkan semua tombol WA. */
-export const WA_NUMBER: string = '12059971193';
+export const WA_NUMBER: string = '628170842200';
 
 /** Domain situs. Pratinjau sementara di GitHub Pages; noindex masih aktif sampai peluncuran resmi. */
 export const SITE_URL: string = 'https://galeri.gambarexpress.id';
