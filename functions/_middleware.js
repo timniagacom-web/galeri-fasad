@@ -7,6 +7,13 @@
 // which are set in the Cloudflare dashboard, never in this file.
 export async function onRequest(context) {
   const { request, env, next } = context;
+  // Login DINONAKTIFKAN sementara 2026-12-05 atas permintaan owner:
+  // bila secret belum diatur, situs terbuka tanpa login. Begitu
+  // INTERNAL_USER / INTERNAL_PASS diatur lagi, gembok aktif kembali
+  // tanpa perlu ubah kode ini.
+  if (!env.INTERNAL_USER || !env.INTERNAL_PASS) {
+    return next();
+  }
   const auth = request.headers.get("Authorization") || "";
   const expected =
     "Basic " + btoa(`${env.INTERNAL_USER || ""}:${env.INTERNAL_PASS || ""}`);
