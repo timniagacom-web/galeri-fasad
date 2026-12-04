@@ -95,7 +95,14 @@ function gambarPlugin(mode: string): Plugin {
 export default defineConfig(({ mode }) => {
   const internal = mode === 'internal';
   return {
-    base: internal ? `/int-${bacaToken()}/` : '/',
+    // Base internal '/' (bukan '/int-<token>/'): build internal di-deploy ke
+    // domain root Cloudflare Pages, jadi HTML harus menunjuk /assets/... yang
+    // memang ada di sana. Base token-path hanya cocok untuk preview lokal
+    // (127.0.0.1:4176/int-<token>/); di domain root ia membuat JS/CSS
+    // menunjuk path yang tidak ada → fallback index.html → halaman blank.
+    // (Perbaikan 2026-12-05: situs internal blank sejak deploy pertama
+    // 2026-11-17 karena ini; konten di balik login tidak pernah terverifikasi.)
+    base: '/',
     publicDir: internal ? false : 'public', // build internal tidak membawa CNAME/robots/sitemap
     plugins: [kecualiPlugin(), react(), gambarPlugin(mode)],
     define: { __GF_INTERNAL__: JSON.stringify(internal) },
