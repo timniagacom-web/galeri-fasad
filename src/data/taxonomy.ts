@@ -36,6 +36,20 @@ export const GAYA = [
   { value: 'gudang-struktur-baja', label: 'Gudang Struktur Baja', grup: 'gudang', intro: 'Gudang struktur baja: struktur baja terekspos, bentang lebar tanpa kolom tengah, dan atap pelana tinggi.' },
   { value: 'structural-shed', label: 'Structural Shed', grup: 'gudang', intro: 'Structural shed: gudang terbuka beratap miring dengan kolom baja dan area bongkar muat yang luas.' },
   { value: 'gudang-industri', label: 'Gudang Industri', grup: 'gudang', intro: 'Gudang industri: beton ekspos, panel metal, loading dock, dan halaman truk yang luas.' },
+  // Villa (batch 10)
+  { value: 'villa-tropis', label: 'Villa Tropis', grup: 'villa', intro: 'Villa tropis: atap lebar ber-overstek, kayu, batu alam, dan bukaan besar menghadap taman.' },
+  { value: 'villa-modern', label: 'Villa Modern', grup: 'villa', intro: 'Villa modern: bidang datar, kaca besar, dan garis tegas dengan halaman luas.' },
+  { value: 'villa-minimalis', label: 'Villa Minimalis', grup: 'villa', intro: 'Villa minimalis: volume kotak sederhana, dinding putih, dan aksen kayu.' },
+  { value: 'villa-mediterania', label: 'Villa Mediterania', grup: 'villa', intro: 'Villa mediterania: atap genteng rendah, dinding krem bertekstur, dan lengkung.' },
+  // Cafe (batch 10)
+  { value: 'cafe-industrial', label: 'Cafe Industrial', grup: 'cafe', intro: 'Cafe industrial: bata ekspos, baja hitam, dan kaca besar dengan teras depan.' },
+  { value: 'cafe-tropis', label: 'Cafe Tropis', grup: 'cafe', intro: 'Cafe tropis: atap miring lebar, kayu, dan teras terbuka yang rindang.' },
+  { value: 'cafe-minimalis', label: 'Cafe Minimalis', grup: 'cafe', intro: 'Cafe minimalis: fasad putih bersih, kaca besar, dan teras sederhana.' },
+  { value: 'cafe-vintage', label: 'Cafe Vintage', grup: 'cafe', intro: 'Cafe vintage: dinding bata, jendela kayu, dan aksen klasik yang hangat.' },
+  // Townhouse (batch 10)
+  { value: 'townhouse-modern', label: 'Townhouse Modern', grup: 'townhouse', intro: 'Townhouse modern: rumah deret 2–3 lantai, fasad sempit tegas, dan balkon depan.' },
+  { value: 'townhouse-klasik', label: 'Townhouse Klasik', grup: 'townhouse', intro: 'Townhouse klasik: rumah deret simetris, kolom kecil, dan list profil.' },
+  { value: 'townhouse-tropis', label: 'Townhouse Tropis', grup: 'townhouse', intro: 'Townhouse tropis: rumah deret beratap miring dengan kisi kayu dan tanaman.' },
 ] as const;
 export type GayaSlug = (typeof GAYA)[number]['value'];
 /** Kelompok gaya untuk filter tingkat pertama (Modern / Nusantara / Ruko / Gudang). */
@@ -44,6 +58,9 @@ export const GRUP_GAYA = [
   { value: 'nusantara', label: 'Nusantara' },
   { value: 'ruko', label: 'Ruko' },
   { value: 'gudang', label: 'Gudang' },
+  { value: 'villa', label: 'Villa' },
+  { value: 'cafe', label: 'Cafe' },
+  { value: 'townhouse', label: 'Townhouse' },
 ] as const;
 export type GrupGaya = (typeof GRUP_GAYA)[number]['value'];
 export const grupGaya = (slug: string): GrupGaya | undefined => GAYA.find((g) => g.value === slug)?.grup;
@@ -54,6 +71,8 @@ export const TIPE: Opsi<number>[] = [
   // batch 9 (gudang)
   { value: 150, label: 'Tipe 150' }, { value: 200, label: 'Tipe 200' },
   { value: 300, label: 'Tipe 300' }, { value: 500, label: 'Tipe 500' },
+  // batch 10 (villa/cafe/townhouse)
+  { value: 120, label: 'Tipe 120' },
 ];
 export const LANTAI: Opsi<number>[] = [{ value: 1, label: '1 lantai' }, { value: 2, label: '2 lantai' }, { value: 3, label: '3 lantai' }];
 export const LEBAR: Opsi<number>[] = [
@@ -62,6 +81,8 @@ export const LEBAR: Opsi<number>[] = [
   // batch 9 (gudang)
   { value: 15, label: '15 m' }, { value: 18, label: '18 m' },
   { value: 20, label: '20 m' }, { value: 24, label: '24 m' },
+  // batch 10 (villa)
+  { value: 30, label: '30 m' },
 ];
 export const ATAP: Opsi[] = [
   { value: 'dak-datar', label: 'Dak datar' }, { value: 'pelana', label: 'Pelana' },
