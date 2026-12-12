@@ -7,10 +7,11 @@
     "dev": "vite",
     "dev:internal": "vite --mode internal",
     "gambar:publik": "python3 scripts/gambar-publik.py",
+    "prompt:internal": "python3 scripts/prompt-internal.py",
     "token:internal": "test -s .internal-token || python3 -c \"import secrets,string;a=string.ascii_lowercase+string.digits;print(''.join(secrets.choice(a) for _ in range(24)))\" > .internal-token",
     "build": "npm run gambar:publik && tsc -b && vite build",
-    "build:internal": "npm run token:internal && npm run gambar:publik && tsc -b && vite build --mode internal",
-    "build:semua": "npm run build && npm run token:internal && vite build --mode internal && node scripts/rakit-deploy.mjs",
+    "build:internal": "npm run token:internal && npm run gambar:publik && npm run prompt:internal && tsc -b && vite build --mode internal",
+    "build:semua": "npm run build && npm run token:internal && npm run prompt:internal && vite build --mode internal && node scripts/rakit-deploy.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "preview:deploy": "python3 -m http.server 4175 --bind 127.0.0.1 --directory deploy-out",
     "preview:internal": "python3 -m http.server 4176 --bind 127.0.0.1 --directory deploy-internal"

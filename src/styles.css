@@ -187,6 +187,10 @@ button { font: inherit; }
 .detail__secondary { display: flex; flex-wrap: wrap; gap: 8px; }
 .detail__secondary .btn { flex: 1 1 auto; }
 .disclaimer { font-size: .85rem; color: var(--c-muted); background: #fff8ef; border: 1px solid #f0dcc2; border-radius: 10px; padding: 10px 12px; }
+.prompt-sumber { margin-top: 16px; background: #fff; border: 1px solid var(--c-line); border-radius: 10px; padding: 12px; }
+.prompt-sumber__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.prompt-sumber__head h2 { font-size: 1rem; margin: 0; }
+.prompt-sumber__teks { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 
 /* Compare */
 .compare { display: grid; grid-template-columns: 1fr; gap: 16px; }

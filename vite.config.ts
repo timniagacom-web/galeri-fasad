@@ -92,6 +92,27 @@ function gambarPlugin(mode: string): Plugin {
   };
 }
 
+// Prompt sumber per desain: HANYA build internal/SaaS yang membawanya.
+// Mode publik menerima objek kosong, jadi teks prompt tidak pernah masuk
+// bundle publik (diperiksa lagi oleh scripts/rakit-deploy.mjs).
+function promptPlugin(mode: string): Plugin {
+  const internal = mode === 'internal';
+  const promptFile = path.join(ROOT, '.build', 'internal', 'prompt.json');
+  const VID = 'virtual:prompt-sumber';
+  return {
+    name: 'gf-prompt',
+    resolveId: (id) => (id === VID ? '\0' + VID : null),
+    load(id) {
+      if (id !== '\0' + VID) return null;
+      if (!internal) return 'export default {};';
+      if (!fs.existsSync(promptFile))
+        throw new Error(`${promptFile} belum ada — jalankan python3 scripts/prompt-internal.py`);
+      this.addWatchFile(promptFile);
+      return `export default ${fs.readFileSync(promptFile, 'utf8')};`;
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const internal = mode === 'internal';
   return {
@@ -104,7 +125,7 @@ export default defineConfig(({ mode }) => {
     // 2026-11-17 karena ini; konten di balik login tidak pernah terverifikasi.)
     base: '/',
     publicDir: internal ? false : 'public', // build internal tidak membawa CNAME/robots/sitemap
-    plugins: [kecualiPlugin(), react(), gambarPlugin(mode)],
+    plugins: [kecualiPlugin(), react(), gambarPlugin(mode), promptPlugin(mode)],
     define: { __GF_INTERNAL__: JSON.stringify(internal) },
     build: { outDir: internal ? 'dist-internal' : 'dist', assetsInlineLimit: 0, emptyOutDir: true },
   };

@@ -9,6 +9,7 @@ import { isPaletId, labelAtap, labelGaya, labelMaterial, labelPalet, labelTipe, 
 import { absUrl, altFasad, byId, gambarFasad, gambarVarian, paletTersedia, serupa } from '../lib/fasad';
 import { useSeo } from '../lib/seo';
 import { useStore } from '../lib/store';
+import promptSumber from 'virtual:prompt-sumber';
 import NotFound from './NotFound';
 
 export default function Detail() {
@@ -16,6 +17,7 @@ export default function Detail() {
   const f = byId(id);
   const { saved, compare, toggleSaved, toggleCompare, setNotice } = useStore();
   const [copied, setCopied] = useState(false);
+  const [promptCopied, setPromptCopied] = useState(false);
   const [sp, setSp] = useSearchParams();
   const tersedia = f ? paletTersedia(f) : [];
   const q = sp.get('palet');
@@ -103,6 +105,30 @@ export default function Detail() {
             </div>
           </div>
           <p className="disclaimer" role="note"><strong>Desain konsep.</strong> {DISCLAIMER}</p>
+          {__GF_INTERNAL__ && promptSumber[f.id] && (
+            <section className="prompt-sumber" aria-labelledby="prompt-sumber-h">
+              <div className="prompt-sumber__head">
+                <h2 id="prompt-sumber-h">Prompt sumber</h2>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(promptSumber[f.id]);
+                      setPromptCopied(true);
+                      setNotice('Prompt disalin.');
+                      setTimeout(() => setPromptCopied(false), 2000);
+                    } catch {
+                      /* clipboard tidak tersedia */
+                    }
+                  }}
+                >
+                  {promptCopied ? '✓ Tersalin' : 'Salin prompt'}
+                </button>
+              </div>
+              <p className="prompt-sumber__teks">{promptSumber[f.id]}</p>
+            </section>
+          )}
           <p className="sr-only">{altFasad(f, palet)}</p>
         </div>
       </div>

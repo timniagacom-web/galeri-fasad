@@ -33,8 +33,12 @@ if (folderInt.length) { console.error({ folderInt }); process.exit(1); }
 const bocorGambar = publik.filter((f) => f.endsWith('.webp') && asli.has(sha(f)));
 const bocorToken = publik.filter((f) => /\.(html|js|css|txt|xml|json|svg)$/.test(f) && [token, ...tokenLama].some((t) => fs.readFileSync(f, 'utf8').includes(t)));
 const bocorNamaAsli = publik.filter((f) => /GF-\d{4}.*\.webp$/.test(f));
-if (bocorGambar.length || bocorToken.length || bocorNamaAsli.length) {
-  console.error({ bocorGambar, bocorToken, bocorNamaAsli });
+// 4) teks prompt sumber tidak boleh bocor ke publik (hanya build internal/SaaS)
+const PENANDA_PROMPT = ['Buat foto render arsitektur fotorealistis', 'Prompt sumber', 'Salin prompt'];
+const bocorPrompt = publik.filter((f) => /\.(html|js|css|txt|xml|json|svg)$/.test(f) &&
+  PENANDA_PROMPT.some((t) => fs.readFileSync(f, 'utf8').includes(t)));
+if (bocorGambar.length || bocorToken.length || bocorNamaAsli.length || bocorPrompt.length) {
+  console.error({ bocorGambar, bocorToken, bocorNamaAsli, bocorPrompt });
   process.exit(1);
 }
 // 3) fasad yang dikecualikan (src/data/dikecualikan.json) tidak muncul di mana pun (publik & internal)
